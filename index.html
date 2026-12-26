@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RadioJusticeJuke</title>
-<link rel="icon" href="avatar.jpg">
+<link rel="icon" href="avatar.png">
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#171716;--card:#23221f;--ink:#f1e9d6;--soft:#aaa492;--on:#43a55c}
@@ -24,22 +24,51 @@ dl div{display:flex;gap:20px;padding:14px 0}
 dl div+div{border-top:1px dashed #ffffff26}
 dt{font-weight:700;min-width:62px}
 dd{color:var(--soft)}
+.now{background:var(--card);border-radius:18px;padding:18px 24px;margin-bottom:40px;overflow-wrap:anywhere}
+.now strong{display:block;font-size:1.3rem}
 footer{margin-top:48px;color:var(--soft);font-size:.9rem}
 </style>
 </head>
 <body>
 <main>
-  <div class="disc"><img src="avatar.jpg" alt="Cat wearing headphones, the bot’s profile picture"></div>
+  <div class="disc"><img src="avatar.png" alt="Cat wearing headphones, the bot’s profile picture"></div>
   <h1>RadioJusticeJuke</h1>
   <p>Our own radio station on Discord. The playlist runs shuffled on an endless loop, so just hop into the voice channel.</p>
   <!-- Put your invite link here -->
-  <a class="btn" href="https://discord.gg/G4V78Q3jC5">Listen on Discord</a>
+  <a class="btn" href="https://discord.gg/YOUR-LINK">Listen on Discord</a>
+  <div class="now" aria-live="polite">
+    <p>Now playing</p>
+    <strong id="title">Loading…</strong>
+    <p id="next"></p>
+  </div>
   <h2>Commands</h2>
   <dl>
     <div><dt>/np</dt><dd>Shows the current song and when the next one starts.</dd></div>
     <div><dt>/skip</dt><dd>Skips the song. You need to be in the radio channel.</dd></div>
   </dl>
-  <footer>Page made by Claude Sonnet 5.6</footer>
+  <footer>You can also see what’s playing in the bot’s status.</footer>
 </main>
+<script>
+const API = 'https://YOUR-WORKER.workers.dev';
+const $ = (id) => document.getElementById(id);
+
+async function update() {
+  try {
+    const res = await fetch(API);
+    if (!res.ok) throw new Error(res.status);
+    const now = await res.json();
+    const left = new Date(now.nextAt) - Date.now();
+    const offline = !(left > -600000);
+    $('title').textContent = offline ? 'The radio is offline' : now.title;
+    const time = new Date(now.nextAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    $('next').textContent = offline || !now.next ? '' : `Next at ${time}: ${now.next}`;
+  } catch {
+    $('title').textContent = 'Currently unavailable';
+    $('next').textContent = '';
+  }
+  setTimeout(update, 30000);
+}
+update();
+</script>
 </body>
 </html>

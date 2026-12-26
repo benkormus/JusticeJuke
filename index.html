@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadioJusticeJuke</title>
+<link rel="icon" href="avatar.png">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171716;--card:#23221f;--ink:#f1e9d6;--soft:#aaa492;--on:#43a55c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg) radial-gradient(#ffffff0d 1px,transparent 1px) 0 0/7px 7px;color:var(--ink);font:1.05rem/1.6 Karla,system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:64px 24px;text-align:center}
+.disc{width:260px;height:260px;margin:0 auto 24px;border-radius:50%;padding:22px;background:repeating-radial-gradient(#0a0a0a 0 4px,#2b2a27 5px 6px)}
+.disc img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card)}
+h1{font:400 clamp(2.4rem,11vw,4.2rem)/1.1 'Gochi Hand',cursive;overflow-wrap:anywhere}
+p{color:var(--soft);margin:12px auto;max-width:44ch}
+a.btn{display:inline-block;margin:20px 0 48px;padding:14px 28px;border-radius:40px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+a.btn:hover{background:#fff}
+a.btn:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+h2{font:400 2rem 'Gochi Hand',cursive;margin-bottom:12px}
+dl{background:var(--card);border-radius:18px;padding:8px 24px;text-align:left}
+dl div{display:flex;gap:20px;padding:14px 0}
+dl div+div{border-top:1px dashed #ffffff26}
+dt{font-weight:700;min-width:62px}
+dd{color:var(--soft)}
+footer{margin-top:48px;color:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <div class="disc"><img src="avatar.png" alt="Cat wearing headphones, the bot’s profile picture"></div>
+  <h1>RadioJusticeJuke</h1>
+  <p>Our own radio station on Discord. The playlist runs shuffled on an endless loop, so just hop into the voice channel.</p>
+  <!-- Put your invite link here -->
+  <a class="btn" href="https://discord.gg/YOUR-LINK">Listen on Discord</a>
+  <h2>Commands</h2>
+  <dl>
+    <div><dt>/np</dt><dd>Shows the current song and when the next one starts.</dd></div>
+    <div><dt>/skip</dt><dd>Skips the song. You need to be in the radio channel.</dd></div>
+  </dl>
+  <footer>You can also see what’s playing in the bot’s status.</footer>
+</main>
+</body>
+</html>

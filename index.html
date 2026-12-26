@@ -5,70 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RadioJusticeJuke</title>
 <link rel="icon" href="avatar.png">
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#171716;--card:#23221f;--ink:#f1e9d6;--soft:#aaa492;--on:#43a55c}
+:root{color-scheme:light dark;--bg:#f6f6f4;--ink:#161616;--soft:#63635e;--line:#dededa}
+@media(prefers-color-scheme:dark){:root{--bg:#111110;--ink:#f3f1ea;--soft:#9d9b94;--line:#2b2a27}}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg) radial-gradient(#ffffff0d 1px,transparent 1px) 0 0/7px 7px;color:var(--ink);font:1.05rem/1.6 Karla,system-ui,sans-serif}
-main{max-width:620px;margin:auto;padding:64px 24px;text-align:center}
-.disc{width:260px;height:260px;margin:0 auto 24px;border-radius:50%;padding:22px;background:repeating-radial-gradient(#0a0a0a 0 4px,#2b2a27 5px 6px)}
-.disc img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card)}
-h1{font:400 clamp(2.4rem,11vw,4.2rem)/1.1 'Gochi Hand',cursive;overflow-wrap:anywhere}
-p{color:var(--soft);margin:12px auto;max-width:44ch}
-a.btn{display:inline-block;margin:20px 0 48px;padding:14px 28px;border-radius:40px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
-a.btn:hover{background:#fff}
-a.btn:focus-visible{outline:3px solid var(--on);outline-offset:3px}
-h2{font:400 2rem 'Gochi Hand',cursive;margin-bottom:12px}
-dl{background:var(--card);border-radius:18px;padding:8px 24px;text-align:left}
-dl div{display:flex;gap:20px;padding:14px 0}
-dl div+div{border-top:1px dashed #ffffff26}
-dt{font-weight:700;min-width:62px}
-dd{color:var(--soft)}
-.now{background:var(--card);border-radius:18px;padding:18px 24px;margin-bottom:40px;overflow-wrap:anywhere}
-.now strong{display:block;font-size:1.3rem}
-footer{margin-top:48px;color:var(--soft);font-size:.9rem}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:72px 24px 32px;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Manrope,system-ui,sans-serif;text-align:center}
+main{margin:auto;padding:32px 0;max-width:460px}
+img{width:144px;height:144px;border-radius:50%;object-fit:cover}
+h1{margin:28px 0 8px;font-size:clamp(1.7rem,8vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere}
+p{color:var(--soft)}
+a{display:inline-block;margin-top:32px;padding:13px 28px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+a:hover{opacity:.85}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+header{position:fixed;top:16px;right:16px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:0 6px 20px #0003;font-size:.9rem;color:var(--soft);white-space:nowrap}
+header a{display:inline-flex;align-items:center;gap:6px;margin:0;padding:0;background:none;color:var(--ink)}
+header svg{width:15px;height:15px}
+.brand{position:fixed;top:16px;left:16px;display:flex;align-items:center;gap:8px;height:44px;margin:0;padding:0 16px 0 6px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:0 6px 20px #0003;font-size:.9rem;white-space:nowrap}
+.brand img{width:32px;height:32px}
+header{height:44px;display:flex;align-items:center;gap:4px}
+@media(max-width:420px){header,.brand{font-size:.75rem}header{right:10px;padding:0 12px}.brand{left:10px}}
+footer{padding:8px 18px;border:1px solid var(--line);border-radius:999px;color:var(--soft);font-size:.85rem}
 </style>
 </head>
 <body>
+<a class="brand" href="./"><img src="avatar.png" alt="">Justice Juke</a>
+<header>Powered by <a href="https://benkormos.netznetz.dev/projects">BenKormos
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></a></header>
 <main>
-  <div class="disc"><img src="avatar.png" alt="Cat wearing headphones, the bot’s profile picture"></div>
+  <img src="avatar.png" alt="Cat wearing headphones">
   <h1>RadioJusticeJuke</h1>
-  <p>Our own radio station on Discord. The playlist runs shuffled on an endless loop, so just hop into the voice channel.</p>
+  <p>Non-stop shuffled music in our Discord voice channel.</p>
   <!-- Put your invite link here -->
-  <a class="btn" href="https://discord.gg/YOUR-LINK">Listen on Discord</a>
-  <div class="now" aria-live="polite">
-    <p>Now playing</p>
-    <strong id="title">Loading…</strong>
-    <p id="next"></p>
-  </div>
-  <h2>Commands</h2>
-  <dl>
-    <div><dt>/np</dt><dd>Shows the current song and when the next one starts.</dd></div>
-    <div><dt>/skip</dt><dd>Skips the song. You need to be in the radio channel.</dd></div>
-  </dl>
-  <footer>You can also see what’s playing in the bot’s status.</footer>
+  <a href="https://discord.gg/YOUR-LINK">Listen on Discord</a>
 </main>
-<script>
-const API = 'https://YOUR-WORKER.workers.dev';
-const $ = (id) => document.getElementById(id);
-
-async function update() {
-  try {
-    const res = await fetch(API);
-    if (!res.ok) throw new Error(res.status);
-    const now = await res.json();
-    const left = new Date(now.nextAt) - Date.now();
-    const offline = !(left > -600000);
-    $('title').textContent = offline ? 'The radio is offline' : now.title;
-    const time = new Date(now.nextAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-    $('next').textContent = offline || !now.next ? '' : `Next at ${time}: ${now.next}`;
-  } catch {
-    $('title').textContent = 'Currently unavailable';
-    $('next').textContent = '';
-  }
-  setTimeout(update, 30000);
-}
-update();
-</script>
+<footer>Site made by Claude Sonnet 5.6</footer>
 </body>
 </html>

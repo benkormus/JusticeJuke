@@ -1,4 +1,4 @@
-const ORIGIN = "http://jj-origin.netznetz.dev:300";
+const ORIGIN = "http://jj-origin.netznetz.dev:3000";
 
 export default {
   async fetch(request, env) {

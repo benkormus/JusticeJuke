@@ -27,6 +27,9 @@ li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px s
 footer{padding:20px;font-size:.75rem;color:var(--soft)}
 nav a{padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#111}
 nav a:hover{text-decoration:none;opacity:.85}
+li{position:relative;cursor:default}
+.info{position:absolute;top:calc(100% - 4px);left:0;right:0;z-index:1;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 8px 24px #0003;font-size:.85rem;text-align:left;visibility:hidden;opacity:0;transition:opacity .15s}
+li:hover .info,li:focus .info{visibility:visible;opacity:1}
 </style>
 </head>
 <body>
@@ -34,9 +37,15 @@ nav a:hover{text-decoration:none;opacity:.85}
 <main>
   <h1>Status</h1>
   <ul>
-    <li>eu-central <span class="on">Online</span></li>
-    <li>us-lax <span class="on">Online</span></li>
-    <li>ap-southeast <span class="on">Online</span></li>
+    <li tabindex="0">eu-central <span class="on">Online</span>
+      <div class="info">16 GB RAM<br>Intel i3-6100<br>IP 87.167.137.79</div>
+    </li>
+    <li tabindex="0">us-lax <span class="on">Online</span>
+      <div class="info">4 GB RAM<br>AMD EPYC 9845 (2 cores)<br>IP 172.236.250.42<br>Powered by Linode (Akamai)</div>
+    </li>
+    <li tabindex="0">ap-southeast <span class="on">Online</span>
+      <div class="info">4 GB RAM<br>AMD EPYC 7642 (2 of 48 cores)<br>IP 194.195.252.218<br>Powered by Linode (Akamai)</div>
+    </li>
   </ul>
 </main>
 <footer>Powered by <a href="https://benkormos.netznetz.dev/projects">BenKormos</a> · Site made by Claude Sonnet 5.6</footer>

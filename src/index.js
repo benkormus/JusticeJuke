@@ -1,3 +1,5 @@
+const ORIGIN = "http://jj-origin.netznetz.dev:300";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -7,9 +9,15 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    if (url.pathname.startsWith("/admin/")) {
-      const target = new URL("http://87.167.139.79:3000");
-      target.pathname = url.pathname.slice("/admin".length);
+    const isAdmin = url.pathname.startsWith("/admin/");
+    const isApi = url.pathname.startsWith("/api/");
+
+    if (isAdmin || isApi) {
+      const target = new URL(ORIGIN);
+      // bei /admin/ den Anfang abschneiden, /api/ bleibt wie es ist
+      target.pathname = isAdmin
+        ? url.pathname.slice("/admin".length)
+        : url.pathname;
       target.search = url.search;
       return fetch(new Request(target, request));
     }

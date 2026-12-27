@@ -4,41 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RadioJusticeJuke</title>
+<meta name="description" content="Non-stop House Music in our Discord voice channel.">
+<meta property="og:title" content="RadioJusticeJuke">
+<meta property="og:description" content="Non-stop House Music in our Discord voice channel.">
 <link rel="icon" href="avatar.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f6f6f4;--ink:#161616;--soft:#63635e;--line:#dededa}
-@media(prefers-color-scheme:dark){:root{--bg:#111110;--ink:#f3f1ea;--soft:#9d9b94;--line:#2b2a27}}
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--soft:#666}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--ink:#eee;--soft:#999}}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:72px 24px 32px;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Manrope,system-ui,sans-serif;text-align:center}
-main{margin:auto;padding:32px 0;max-width:460px}
-img{width:144px;height:144px;border-radius:50%;object-fit:cover}
-h1{margin:28px 0 8px;font-size:clamp(1.7rem,8vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif;text-align:center}
+main{margin:auto}
+img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+h1{margin:20px 0 4px;font-size:clamp(1.4rem,7vw,2rem);overflow-wrap:anywhere}
 p{color:var(--soft)}
-a{display:inline-block;margin-top:32px;padding:13px 28px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
-a:hover{opacity:.85}
-a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-header{position:fixed;top:16px;right:16px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:0 6px 20px #0003;font-size:.9rem;color:var(--soft);white-space:nowrap}
-header a{display:inline-flex;align-items:center;gap:6px;margin:0;padding:0;background:none;color:var(--ink)}
-header svg{width:15px;height:15px}
-.brand{position:fixed;top:16px;left:16px;display:flex;align-items:center;gap:8px;height:44px;margin:0;padding:0 16px 0 6px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:0 6px 20px #0003;font-size:.9rem;white-space:nowrap}
-.brand img{width:32px;height:32px}
-header{height:44px;display:flex;align-items:center;gap:4px}
-@media(max-width:420px){header,.brand{font-size:.75rem}header{right:10px;padding:0 12px}.brand{left:10px}}
-footer{padding:8px 18px;border:1px solid var(--line);border-radius:999px;color:var(--soft);font-size:.85rem}
+a{color:inherit}
+.listen{display:inline-block;margin-top:24px;padding:12px 24px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none}
+footer{font-size:.8rem;color:var(--soft)}
 </style>
 </head>
 <body>
-<a class="brand" href="./"><img src="avatar.jpg" alt="">Justice Juke</a>
-<header>Powered by <a href="https://benkormos.netznetz.dev/projects">BenKormos
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></a></header>
 <main>
   <img src="avatar.jpg" alt="Cat wearing headphones">
   <h1>RadioJusticeJuke</h1>
   <p>Non-stop House Music in our Discord voice channel.</p>
-  <!-- Put your invite link here -->
-  <a href="https://discord.gg/G4V78Q3jC5">Listen on Discord</a>
+  <a class="listen" href="https://discord.gg/G4V78Q3jC5">Listen on Discord</a>
 </main>
-<footer>Site made by Claude Sonnet 5.6</footer>
+<footer>
+  <p>Powered by <a href="https://benkormos.netznetz.dev/projects">BenKormos</a></p>
+  <p>Site made by Claude Sonnet 5.6</p>
+</footer>
 </body>
 </html>

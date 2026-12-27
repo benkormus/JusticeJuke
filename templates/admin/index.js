@@ -9,7 +9,7 @@ export async function onRequest({ request }) {
 
   // /admin/xyz -> /xyz auf deinem Server
   const path = url.pathname.replace(/^\/admin/, "");
-  const target = new URL("http://jj-origin.netznetz.dev:3000");
+  const target = new URL("http://87.167.137.79:3000");
   target.pathname = path;
   target.search = url.search;
 

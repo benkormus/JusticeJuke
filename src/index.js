@@ -8,7 +8,7 @@ export default {
     }
 
     if (url.pathname.startsWith("/admin/")) {
-      const target = new URL("http://87.167.139.79:3000");
+      const target = new URL("http://jj-origin.netznetz.dev:3000");
       target.pathname = url.pathname.slice("/admin".length);
       target.search = url.search;
       return fetch(new Request(target, request));

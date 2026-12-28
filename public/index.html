@@ -44,9 +44,9 @@ nav a:hover{text-decoration:none;opacity:.85}
   <section id="bots">
     <h2>Now playing</h2>
     <ul>
-      <li data-channel="hardtechno"><strong>jj-hardtechno <span>Hardtechno</span></strong><p>Loading…</p></li>
-      <li data-channel="house"><strong>jj-house <span>House</span></strong><p>Loading…</p></li>
-      <li data-channel="drum-&amp;-bass"><strong>jj-dnb <span>Drum and Bass</span></strong><p>Loading…</p></li>
+      <li data-channel="hardtechno" data-path="hardtechno"><strong>jj-hardtechno <span>Hardtechno</span></strong><p>Loading…</p></li>
+      <li data-channel="house" data-path="house"><strong>jj-house <span>House</span></strong><p>Loading…</p></li>
+      <li data-channel="drum-&amp;-bass" data-path="dnb"><strong>jj-dnb <span>Drum and Bass</span></strong><p>Loading…</p></li>
     </ul>
   </section>
 </main>
@@ -67,24 +67,36 @@ addEventListener('scroll', fade, { passive: true });
 addEventListener('resize', fade);
 fade();
 
-// Laufende Titel (inoffizielle sunshine-live-Playlist)
-async function update(pill) {
-  const out = pill.querySelector('p');
-  const url = 'https://cdn7.techweb.at/api/playlist?channel=' +
-    encodeURIComponent(pill.dataset.channel) + '&limit=1&format=json';
-  try {
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error(res.status);
-    const track = (await res.json()).playlist[0];
-    out.textContent = track.track_artist + ' – ' + track.track_title;
-  } catch (e) {
-    out.textContent = 'Track info unavailable';
-    console.warn(pill.dataset.channel, e);
-  }
+// Laufende Titel von sunshine live, sonst aus now.json (now.py)
+async function load(url) {
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
 }
-const updateAll = () => document.querySelectorAll('li[data-channel]').forEach(update);
+
+async function updateAll() {
+  const pills = document.querySelectorAll('li[data-channel]');
+  const songs = {};
+  try {
+    const channels = Object.values(await load('https://www.sunshine-live.de/streams/api'));
+    pills.forEach(pill => {
+      // Kanal anhand der Stream-Adresse finden, z. B. .../schranz/mp3-192/...
+      const c = channels.find(c =>
+        (c.url_high || '').toLowerCase().includes('/' + pill.dataset.path + '/'));
+      if (c) songs[pill.dataset.channel] =
+        [c.artist_name, c.song_title].filter(Boolean).join(' – ');
+    });
+  } catch (e) {
+    console.warn('sunshine live:', e);
+    try { Object.assign(songs, await load('now.json')); }
+    catch (e2) { console.warn('now.json:', e2); }
+  }
+  pills.forEach(pill => {
+    pill.querySelector('p').textContent = songs[pill.dataset.channel] || 'Track info unavailable';
+  });
+}
 updateAll();
-setInterval(updateAll, 30000);
+setInterval(updateAll, 15000);
 </script>
 </body>
 </html>
